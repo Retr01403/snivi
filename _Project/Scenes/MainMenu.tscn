@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bt2d1p4oy4ea2"]
+
+[ext_resource type="Script" uid="uid://c7pq23tqtyv5x" path="res://_Project/Scripts/src_MainMenu.gd" id="1_0mxhw"]
+[ext_resource type="Texture2D" uid="uid://dnhmf4pj51osc" path="res://_Project/Art/Backgroud.jpeg" id="2_u2j5w"]
+[ext_resource type="Texture2D" uid="uid://cwal5dsuwhikn" path="res://_Project/Art/Botones.jpeg" id="3_rs6vh"]
+[ext_resource type="AudioStream" uid="uid://dxuwm7fe8g2tg" path="res://_Project/Audio/MENU.mp3" id="4_u2j5w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulil3"]
+atlas = ExtResource("3_rs6vh")
+region = Rect2(52.348877, 31.37954, 600.205, 158.62558)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdahl"]
+atlas = ExtResource("3_rs6vh")
+region = Rect2(744.7282, 16.37442, 628.0716, 192.92303)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jhuy"]
+atlas = ExtResource("3_rs6vh")
+region = Rect2(50.20529, 237.1641, 604.4922, 182.20511)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8a2x"]
+atlas = ExtResource("3_rs6vh")
+region = Rect2(740.09204, 232.10764, 636.646, 195.06662)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nc65a"]
+atlas = ExtResource("3_rs6vh")
+region = Rect2(0, 460.0974, 352.45135, 307.9026)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsnln"]
+atlas = ExtResource("3_rs6vh")
+region = Rect2(371.7437, 447.23584, 323.68195, 320.76416)
+
+[node name="MainMenu" type="Control" unique_id=2106992096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0mxhw")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2120396532]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_u2j5w")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1619958503]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BtnJugar" type="TextureButton" parent="VBoxContainer" unique_id=283853566]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_ulil3")
+texture_pressed = SubResource("AtlasTexture_sdahl")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnCreditos" type="TextureButton" parent="VBoxContainer" unique_id=246184026]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_1jhuy")
+texture_pressed = SubResource("AtlasTexture_t8a2x")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnMusica" type="TextureButton" parent="VBoxContainer" unique_id=2047294091]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_nc65a")
+texture_pressed = SubResource("AtlasTexture_wsnln")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=207088919]
+stream = ExtResource("4_u2j5w")
+volume_db = -14.579
+autoplay = true
+
+[connection signal="pressed" from="VBoxContainer/BtnJugar" to="." method="_on_btn_jugar_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnCreditos" to="." method="_on_btn_creditos_pressed"]
+[connection signal="toggled" from="VBoxContainer/BtnMusica" to="." method="_on_btn_musica_toggled"]

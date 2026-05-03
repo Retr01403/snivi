@@ -1,0 +1,122 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://_Project/Art/Background_Lvl1.jpeg" id="1_bg"]
+[ext_resource type="PackedScene" path="res://_Project/Scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://_Project/Scenes/Collectible.tscn" id="3_potion"]
+[ext_resource type="PackedScene" path="res://_Project/Scenes/Enemy.tscn" id="4_enemy"]
+[ext_resource type="PackedScene" path="res://_Project/Scenes/Goal.tscn" id="5_goal"]
+
+[sub_resource type="RectangleShape2D" id="Wall_H"]
+size = Vector2(1300, 50)
+
+[sub_resource type="RectangleShape2D" id="Wall_V"]
+size = Vector2(50, 1300)
+
+[sub_resource type="RectangleShape2D" id="IH1"]
+size = Vector2(400, 35)
+
+[sub_resource type="RectangleShape2D" id="IH2"]
+size = Vector2(350, 35)
+
+[sub_resource type="RectangleShape2D" id="IH3"]
+size = Vector2(300, 35)
+
+[sub_resource type="RectangleShape2D" id="IV1"]
+size = Vector2(35, 450)
+
+[sub_resource type="RectangleShape2D" id="IV2"]
+size = Vector2(35, 350)
+
+[sub_resource type="RectangleShape2D" id="IV3"]
+size = Vector2(35, 280)
+
+[node name="Nivel3" type="Node2D"]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.08, 0.04, 0.08, 1)
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.9, 0.6, 0.75, 1)
+texture = ExtResource("1_bg")
+
+[node name="Muros" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="Muros"]
+position = Vector2(0, -610)
+shape = SubResource("Wall_H")
+
+[node name="Bottom" type="CollisionShape2D" parent="Muros"]
+position = Vector2(0, 610)
+shape = SubResource("Wall_H")
+
+[node name="Left" type="CollisionShape2D" parent="Muros"]
+position = Vector2(-610, 0)
+shape = SubResource("Wall_V")
+
+[node name="Right" type="CollisionShape2D" parent="Muros"]
+position = Vector2(610, 0)
+shape = SubResource("Wall_V")
+
+[node name="MH1" type="CollisionShape2D" parent="Muros"]
+position = Vector2(-200, -350)
+shape = SubResource("IH1")
+
+[node name="MV1" type="CollisionShape2D" parent="Muros"]
+position = Vector2(0, -180)
+shape = SubResource("IV1")
+
+[node name="MH2" type="CollisionShape2D" parent="Muros"]
+position = Vector2(300, -100)
+shape = SubResource("IH2")
+
+[node name="MV2" type="CollisionShape2D" parent="Muros"]
+position = Vector2(-350, 150)
+shape = SubResource("IV2")
+
+[node name="MH3" type="CollisionShape2D" parent="Muros"]
+position = Vector2(100, 320)
+shape = SubResource("IH3")
+
+[node name="MV3" type="CollisionShape2D" parent="Muros"]
+position = Vector2(380, 250)
+shape = SubResource("IV3")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(-450, 450)
+
+[node name="Collectible1" parent="." instance=ExtResource("3_potion")]
+position = Vector2(-400, -400)
+
+[node name="Collectible2" parent="." instance=ExtResource("3_potion")]
+position = Vector2(200, -350)
+
+[node name="Collectible3" parent="." instance=ExtResource("3_potion")]
+position = Vector2(-200, 150)
+
+[node name="Collectible4" parent="." instance=ExtResource("3_potion")]
+position = Vector2(420, 100)
+
+[node name="Collectible5" parent="." instance=ExtResource("3_potion")]
+position = Vector2(0, 400)
+
+[node name="Enemy1" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(-300, -200)
+speed = 85.0
+patrol_distance = 250.0
+chase_distance = 300.0
+
+[node name="Enemy2" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(300, 0)
+speed = 95.0
+patrol_distance = 200.0
+chase_distance = 280.0
+
+[node name="Enemy3" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(0, 300)
+speed = 100.0
+patrol_distance = 180.0
+chase_distance = 320.0
+
+[node name="Goal" parent="." instance=ExtResource("5_goal")]
+position = Vector2(450, -450)
+next_scene = "res://_Project/Scenes/MainMenu.tscn"

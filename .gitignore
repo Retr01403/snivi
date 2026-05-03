@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+*.translation
+
+# Exported games
+export_presets.cfg
+exported/
+build/
+bin/
+
+# OS/Mac files
+.DS_Store
+Thumbs.db

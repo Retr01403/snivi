@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bsuuoyosp3ysu"
+path="res://.godot/imported/Ambiental juego.mp3-b458399f2279280be93a7bc1521d8773.mp3str"
+
+[deps]
+
+source_file="res://_Project/Audio/Ambiental juego.mp3"
+dest_files=["res://.godot/imported/Ambiental juego.mp3-b458399f2279280be93a7bc1521d8773.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

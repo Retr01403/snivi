@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://_Project/Scripts/scr_Enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Project/Art/Player.png" id="2_tex"]
+[ext_resource type="Shader" path="res://_Project/Art/shd_TransparencyFix.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Enemy"]
+shader = ExtResource("3_shader")
+
+[sub_resource type="Gradient" id="EnemyLightGrad"]
+colors = PackedColorArray(1, 0.2, 0.1, 1, 1, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="EnemyLightTex"]
+gradient = SubResource("EnemyLightGrad")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CircleShape2D" id="BodyCollision"]
+radius = 25.0
+
+[sub_resource type="CircleShape2D" id="DamageArea"]
+radius = 28.0
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_Enemy")
+modulate = Color(1, 0.3, 0.2, 1)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("2_tex")
+region_enabled = true
+region_rect = Rect2(690, 0, 345, 384)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 0.15, 0.05, 1)
+energy = 1.8
+texture = SubResource("EnemyLightTex")
+texture_scale = 2.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("BodyCollision")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("DamageArea")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

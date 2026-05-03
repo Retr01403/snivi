@@ -1,0 +1,87 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://_Project/Art/Background_Lvl1.jpeg" id="1_bg"]
+[ext_resource type="PackedScene" path="res://_Project/Scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://_Project/Scenes/Collectible.tscn" id="3_light"]
+[ext_resource type="PackedScene" path="res://_Project/Scenes/Goal.tscn" id="4_goal"]
+[ext_resource type="PackedScene" path="res://_Project/Scenes/Enemy.tscn" id="5_enemy"]
+
+[sub_resource type="RectangleShape2D" id="Wall_H"]
+size = Vector2(1300, 50)
+
+[sub_resource type="RectangleShape2D" id="Wall_V"]
+size = Vector2(50, 1300)
+
+[sub_resource type="RectangleShape2D" id="InnerH1"]
+size = Vector2(350, 35)
+
+[sub_resource type="RectangleShape2D" id="InnerV1"]
+size = Vector2(35, 350)
+
+[sub_resource type="RectangleShape2D" id="InnerH2"]
+size = Vector2(250, 35)
+
+[node name="Nivel1" type="Node2D"]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.08, 0.08, 0.12, 1)
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("1_bg")
+
+[node name="Muros" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="Muros"]
+position = Vector2(0, -610)
+shape = SubResource("Wall_H")
+
+[node name="Bottom" type="CollisionShape2D" parent="Muros"]
+position = Vector2(0, 610)
+shape = SubResource("Wall_H")
+
+[node name="Left" type="CollisionShape2D" parent="Muros"]
+position = Vector2(-610, 0)
+shape = SubResource("Wall_V")
+
+[node name="Right" type="CollisionShape2D" parent="Muros"]
+position = Vector2(610, 0)
+shape = SubResource("Wall_V")
+
+[node name="MH1" type="CollisionShape2D" parent="Muros"]
+position = Vector2(-200, -200)
+shape = SubResource("InnerH1")
+
+[node name="MV1" type="CollisionShape2D" parent="Muros"]
+position = Vector2(200, 50)
+shape = SubResource("InnerV1")
+
+[node name="MH2" type="CollisionShape2D" parent="Muros"]
+position = Vector2(100, 300)
+shape = SubResource("InnerH2")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(-450, -450)
+
+[node name="Goal" parent="." instance=ExtResource("4_goal")]
+position = Vector2(450, 450)
+
+[node name="Enemy1" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(-350, 50)
+speed = 55.0
+patrol_distance = 200.0
+chase_distance = 220.0
+
+[node name="Luz1" parent="." instance=ExtResource("3_light")]
+position = Vector2(-300, -400)
+
+[node name="Luz2" parent="." instance=ExtResource("3_light")]
+position = Vector2(350, -350)
+
+[node name="Luz3" parent="." instance=ExtResource("3_light")]
+position = Vector2(-400, 250)
+
+[node name="Luz4" parent="." instance=ExtResource("3_light")]
+position = Vector2(400, 200)
+
+[node name="Luz5" parent="." instance=ExtResource("3_light")]
+position = Vector2(0, 100)
